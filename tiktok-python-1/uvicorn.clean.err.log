@@ -1,0 +1,133 @@
+INFO:     Started server process [26148]
+INFO:     Waiting for application startup.
+{"ts": "2026-02-21T15:20:23.458673+00:00", "event": "track.scheduler.start"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+{"ts": "2026-02-21T15:20:36.967732+00:00", "event": "http.request", "request_id": "66cb5eafb702", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:20:36.968732+00:00", "event": "http.request", "request_id": "0e3f6cc31014", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:20:37.003734+00:00", "event": "http.request", "request_id": "74f40e490971", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+HTTP Request: GET https://youtu.be/dQw4w9WgXcQ "HTTP/1.1 303 See Other"
+HTTP Request: GET https://www.youtube.com/watch?v=dQw4w9WgXcQ&feature=youtu.be "HTTP/1.1 200 OK"
+{"ts": "2026-02-21T15:20:52.726105+00:00", "event": "youtube.extract.success", "request_id": "57ecd078bc34", "url": "https://youtu.be/dQw4w9WgXcQ", "video_id": "dQw4w9WgXcQ", "comments": 2400000, "cache_hit": false, "duration_ms": 1726}
+{"ts": "2026-02-21T15:20:52.727104+00:00", "event": "http.request", "request_id": "57ecd078bc34", "method": "POST", "path": "/api/youtube/extract", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1727}
+HTTP Request: GET https://www.facebook.com/zuck/posts/10102577175875681 "HTTP/1.1 200 OK"
+{"ts": "2026-02-21T15:20:53.481229+00:00", "event": "facebook.extract.success", "request_id": "43c050936e20", "url": "https://www.facebook.com/zuck/posts/10102577175875681", "post_id": "10102577175875681", "cache_hit": false, "duration_ms": 752}
+{"ts": "2026-02-21T15:20:53.481229+00:00", "event": "http.request", "request_id": "43c050936e20", "method": "POST", "path": "/api/facebook/extract", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 753}
+HTTP Request: GET https://www.instagram.com/p/CuE2WN6s6vH/ "HTTP/1.1 200 OK"
+HTTP Request: GET https://www.instagram.com/api/v1/oembed/?url=https%3A%2F%2Fwww.instagram.com%2Fp%2FCuE2WN6s6vH%2F "HTTP/1.1 404 Not Found"
+{"ts": "2026-02-21T15:20:55.042664+00:00", "event": "instagram.extract.error", "request_id": "6f4b4ec3e249", "url": "https://www.instagram.com/p/CuE2WN6s6vH/", "error_code": "PARSE_FAILED", "error_message": "Unable to parse enough public fields from this Instagram URL."}
+{"ts": "2026-02-21T15:20:55.043664+00:00", "event": "http.request", "request_id": "6f4b4ec3e249", "method": "POST", "path": "/api/instagram/extract", "status": 502, "client_ip": "127.0.0.1", "duration_ms": 1560}
+{"ts": "2026-02-21T15:21:36.924306+00:00", "event": "http.request", "request_id": "618a23bfc09e", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:21:36.926305+00:00", "event": "http.request", "request_id": "6b2e856e357c", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:21:36.957475+00:00", "event": "http.request", "request_id": "23d79c0b0e67", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:22:36.928994+00:00", "event": "http.request", "request_id": "044af72b8a24", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:22:36.933659+00:00", "event": "http.request", "request_id": "6c5dd1049dbb", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:22:36.975378+00:00", "event": "http.request", "request_id": "5ba12f616cb6", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+HTTP Request: GET https://www.facebook.com/zuck/posts/10102577175875681 "HTTP/1.1 200 OK"
+{"ts": "2026-02-21T15:22:41.903037+00:00", "event": "facebook.extract.batch", "request_id": "f89f74170991", "total": 1, "success": 1, "failed": 0, "duration_ms": 1049}
+{"ts": "2026-02-21T15:22:41.904038+00:00", "event": "http.request", "request_id": "f89f74170991", "method": "POST", "path": "/api/facebook/extract-batch", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1052}
+{"ts": "2026-02-21T15:22:45.399961+00:00", "event": "http.request", "request_id": "7e2607d7150b", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:22:45.417960+00:00", "event": "http.request", "request_id": "9570d085cb57", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 19}
+{"ts": "2026-02-21T15:22:45.430962+00:00", "event": "http.request", "request_id": "978038926d31", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:23:14.363508+00:00", "event": "http.request", "request_id": "9789acc1d7b1", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 0}
+{"ts": "2026-02-21T15:23:14.367517+00:00", "event": "http.request", "request_id": "6cab3d55fda5", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:23:14.385034+00:00", "event": "http.request", "request_id": "0625b937636b", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:23:44.359657+00:00", "event": "http.request", "request_id": "8b756b5774e3", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 0}
+{"ts": "2026-02-21T15:23:44.361657+00:00", "event": "http.request", "request_id": "cbf4763bc137", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:23:44.376657+00:00", "event": "http.request", "request_id": "07bbb16fa4bb", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:24:06.380359+00:00", "event": "http.request", "request_id": "64b4dc40c1d7", "method": "GET", "path": "/", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:24:06.453454+00:00", "event": "http.request", "request_id": "d0c503531edf", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 5}
+{"ts": "2026-02-21T15:24:06.456974+00:00", "event": "http.request", "request_id": "ae97a7a27e9a", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 8}
+{"ts": "2026-02-21T15:24:06.458974+00:00", "event": "http.request", "request_id": "a0018e57c041", "method": "GET", "path": "/api/facebook/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 8}
+{"ts": "2026-02-21T15:24:06.459973+00:00", "event": "http.request", "request_id": "ce1e9b00cf33", "method": "GET", "path": "/api/instagram/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:24:06.462973+00:00", "event": "http.request", "request_id": "08aa601d4c86", "method": "GET", "path": "/api/youtube/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 10}
+{"ts": "2026-02-21T15:24:06.536416+00:00", "event": "http.request", "request_id": "b096066ed1d7", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+HTTP Request: GET https://www.facebook.com/share/r/1C55JtxkHS/ "HTTP/1.1 302 Found"
+HTTP Request: GET https://www.facebook.com/reel/834173146324865/?rdid=jypl7xcGjRBGDXYd&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fr%2F1C55JtxkHS%2F "HTTP/1.1 200 OK"
+{"ts": "2026-02-21T15:24:28.423838+00:00", "event": "facebook.extract.batch", "request_id": "fd83f0953dcd", "total": 1, "success": 1, "failed": 0, "duration_ms": 1322}
+{"ts": "2026-02-21T15:24:28.424838+00:00", "event": "http.request", "request_id": "fd83f0953dcd", "method": "POST", "path": "/api/facebook/extract-batch", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1323}
+{"ts": "2026-02-21T15:24:28.428415+00:00", "event": "http.request", "request_id": "563190b1eb3e", "method": "GET", "path": "/api/facebook/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:24:36.586958+00:00", "event": "http.request", "request_id": "01152c9dacec", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:24:36.589961+00:00", "event": "http.request", "request_id": "b1e8d98adeca", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:24:36.603958+00:00", "event": "http.request", "request_id": "9f85a33363f3", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:25:06.587483+00:00", "event": "http.request", "request_id": "b9d4e5719908", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:25:06.590487+00:00", "event": "http.request", "request_id": "8b2472150604", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 4}
+{"ts": "2026-02-21T15:25:06.615484+00:00", "event": "http.request", "request_id": "910aa9253bbb", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:25:36.936162+00:00", "event": "http.request", "request_id": "7f69032f6d1a", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:25:36.938916+00:00", "event": "http.request", "request_id": "e823357e5cab", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 4}
+{"ts": "2026-02-21T15:25:36.977616+00:00", "event": "http.request", "request_id": "3828d881c5de", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:26:06.934667+00:00", "event": "http.request", "request_id": "0ab4a63ffc3b", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:26:06.936667+00:00", "event": "http.request", "request_id": "5f7c83450f07", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 5}
+{"ts": "2026-02-21T15:26:06.962303+00:00", "event": "http.request", "request_id": "fc84fe327bb0", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+HTTP Request: GET https://www.instagram.com/reel/DUICHB_kxf3/?igsh=ZXJ6dmh1cGx1N2hs "HTTP/1.1 200 OK"
+HTTP Request: GET https://www.instagram.com/api/v1/oembed/?url=https%3A%2F%2Fwww.instagram.com%2Freel%2FDUICHB_kxf3%2F%3Figsh%3DZXJ6dmh1cGx1N2hs "HTTP/1.1 200 OK"
+{"ts": "2026-02-21T15:26:18.030895+00:00", "event": "instagram.extract.batch", "request_id": "6b56b001b281", "total": 1, "success": 1, "failed": 0, "duration_ms": 2085}
+{"ts": "2026-02-21T15:26:18.030895+00:00", "event": "http.request", "request_id": "6b56b001b281", "method": "POST", "path": "/api/instagram/extract-batch", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2087}
+{"ts": "2026-02-21T15:26:18.035897+00:00", "event": "http.request", "request_id": "7cfa48b422ec", "method": "GET", "path": "/api/instagram/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:26:36.935758+00:00", "event": "http.request", "request_id": "948fae2c321c", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:26:36.937769+00:00", "event": "http.request", "request_id": "be79c60f3516", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:26:36.987423+00:00", "event": "http.request", "request_id": "fb4186e8c35d", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:27:06.930215+00:00", "event": "http.request", "request_id": "a6fff0889163", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:27:06.932217+00:00", "event": "http.request", "request_id": "6a335d432813", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 4}
+{"ts": "2026-02-21T15:27:06.956174+00:00", "event": "http.request", "request_id": "687896bea715", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:27:36.587546+00:00", "event": "http.request", "request_id": "0d93046b7985", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 0}
+{"ts": "2026-02-21T15:27:36.589547+00:00", "event": "http.request", "request_id": "753ca9635bdd", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:27:36.633545+00:00", "event": "http.request", "request_id": "eae284ad9dd7", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 16}
+{"ts": "2026-02-21T15:28:06.585721+00:00", "event": "http.request", "request_id": "a0a9a144b5f3", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 0}
+{"ts": "2026-02-21T15:28:06.589231+00:00", "event": "http.request", "request_id": "61d7bfe28419", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:28:06.604231+00:00", "event": "http.request", "request_id": "38c99a21364c", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:28:36.928900+00:00", "event": "http.request", "request_id": "6244303c92a4", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:28:36.934056+00:00", "event": "http.request", "request_id": "ee3653cfe308", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:28:36.965446+00:00", "event": "http.request", "request_id": "61cc2eb7c7b5", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:29:06.938460+00:00", "event": "http.request", "request_id": "21f619d65567", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:29:06.941460+00:00", "event": "http.request", "request_id": "2a6892f61218", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:29:06.977461+00:00", "event": "http.request", "request_id": "96fa8ebac33e", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:29:36.938818+00:00", "event": "http.request", "request_id": "a37c4fb5adb3", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 4}
+{"ts": "2026-02-21T15:29:36.941822+00:00", "event": "http.request", "request_id": "0e03236e33d0", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 6}
+{"ts": "2026-02-21T15:29:36.977920+00:00", "event": "http.request", "request_id": "2ca77a221631", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:30:06.588926+00:00", "event": "http.request", "request_id": "0a539852f3a2", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:30:06.590928+00:00", "event": "http.request", "request_id": "3746dab581fc", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:30:06.606930+00:00", "event": "http.request", "request_id": "d61393c32424", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:30:36.603714+00:00", "event": "http.request", "request_id": "2450d4368578", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:30:36.604714+00:00", "event": "http.request", "request_id": "d8a1b3318b79", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:30:36.622715+00:00", "event": "http.request", "request_id": "a9e9033f5ca9", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:30:39.977456+00:00", "event": "http.request", "request_id": "017f7c35f11b", "method": "GET", "path": "/.well-known/appspecific/com.chrome.devtools.json", "status": 404, "client_ip": "127.0.0.1", "duration_ms": 0}
+{"ts": "2026-02-21T15:31:06.593901+00:00", "event": "http.request", "request_id": "1ebb3f3b714a", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:31:06.594904+00:00", "event": "http.request", "request_id": "9d31f3c37793", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:31:06.612903+00:00", "event": "http.request", "request_id": "5b4104a86f0e", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:31:36.595999+00:00", "event": "http.request", "request_id": "316c02f6bdaf", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:31:36.596997+00:00", "event": "http.request", "request_id": "5838fa0ef7b9", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:31:36.618996+00:00", "event": "http.request", "request_id": "f9e2a7e53264", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:32:06.933111+00:00", "event": "http.request", "request_id": "b6210dc7738f", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:32:06.937111+00:00", "event": "http.request", "request_id": "927515037b82", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:32:06.976112+00:00", "event": "http.request", "request_id": "a4851506ba9d", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:32:36.929528+00:00", "event": "http.request", "request_id": "cb92af63d75b", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:32:36.933531+00:00", "event": "http.request", "request_id": "47b303d60011", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:32:36.985045+00:00", "event": "http.request", "request_id": "2a82025aa224", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:33:36.939549+00:00", "event": "http.request", "request_id": "4e7ddaf054e8", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:33:36.945994+00:00", "event": "http.request", "request_id": "9a578ae84fdb", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 4}
+{"ts": "2026-02-21T15:33:36.985770+00:00", "event": "http.request", "request_id": "700999a77e94", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:34:36.988658+00:00", "event": "http.request", "request_id": "a7bb449ff438", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:34:36.990656+00:00", "event": "http.request", "request_id": "3faa08e860f8", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:34:37.032684+00:00", "event": "http.request", "request_id": "eb9aa8174ee8", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:35:36.936924+00:00", "event": "http.request", "request_id": "4d28b62e89af", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:35:36.941218+00:00", "event": "http.request", "request_id": "43294c37440c", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 5}
+{"ts": "2026-02-21T15:35:36.982788+00:00", "event": "http.request", "request_id": "214e4c9367d0", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:36:36.932180+00:00", "event": "http.request", "request_id": "8b1b8fd90d65", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:36:36.938249+00:00", "event": "http.request", "request_id": "ff26bf4d148e", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:36:36.978910+00:00", "event": "http.request", "request_id": "86089d5823a9", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:37:36.934424+00:00", "event": "http.request", "request_id": "7c61ae68653e", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:37:36.936986+00:00", "event": "http.request", "request_id": "21bfd21f368e", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 4}
+{"ts": "2026-02-21T15:37:36.975084+00:00", "event": "http.request", "request_id": "4c11f0f8ad4b", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:38:36.936952+00:00", "event": "http.request", "request_id": "73fa1c39e1f8", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 4}
+{"ts": "2026-02-21T15:38:36.939877+00:00", "event": "http.request", "request_id": "617aeede8b5d", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 7}
+{"ts": "2026-02-21T15:38:36.974537+00:00", "event": "http.request", "request_id": "c1dc8206b876", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:39:36.932128+00:00", "event": "http.request", "request_id": "8d79330eb0ad", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:39:36.935599+00:00", "event": "http.request", "request_id": "18b2a969a1c3", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:39:36.982226+00:00", "event": "http.request", "request_id": "c568e223da00", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:40:06.933516+00:00", "event": "http.request", "request_id": "635285e0ca31", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+{"ts": "2026-02-21T15:40:06.936516+00:00", "event": "http.request", "request_id": "8f4b4b7232fc", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 4}
+{"ts": "2026-02-21T15:40:06.994142+00:00", "event": "http.request", "request_id": "ea42b495171f", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}
+{"ts": "2026-02-21T15:40:36.938574+00:00", "event": "http.request", "request_id": "0a481af66faa", "method": "GET", "path": "/api/tiktok/tracks", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-21T15:40:36.940845+00:00", "event": "http.request", "request_id": "c91c2967eb26", "method": "GET", "path": "/api/tiktok/history", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 5}
+{"ts": "2026-02-21T15:40:36.972740+00:00", "event": "http.request", "request_id": "1a6a260bb504", "method": "GET", "path": "/api/tiktok/tracks/3/trend", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1}

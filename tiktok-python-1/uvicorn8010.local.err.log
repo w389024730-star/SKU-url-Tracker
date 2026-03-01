@@ -1,0 +1,17 @@
+INFO:     Started server process [26256]
+INFO:     Waiting for application startup.
+{"ts": "2026-02-23T13:49:49.008839+00:00", "event": "track.scheduler.start"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+{"ts": "2026-02-23T13:49:58.383596+00:00", "event": "http.request", "request_id": "895dbe1191f4", "method": "GET", "path": "/health", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3}
+{"ts": "2026-02-23T13:51:12.337100+00:00", "event": "http.request", "request_id": "56b4f60ea960", "method": "GET", "path": "/", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 2}
+HTTP Request: GET https://www.facebook.com/share/v/1Co4WMG6iL/?mibextid=wwXIfr "HTTP/1.1 400 Bad Request"
+HTTP Request: GET https://www.facebook.com/share/v/1Co4WMG6iL/ "HTTP/1.1 400 Bad Request"
+HTTP Request: GET https://www.facebook.com/share/v/1Co4WMG6iL/?mibextid=wwXIfr "HTTP/1.1 400 Bad Request"
+HTTP Request: GET https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1296416695831366%26id%3D100063891431910%26mibextid%3DwwXIfr%26rdid%3DSaMNb22TopmDHiJE%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1Co4WMG6iL%252F%253Fmibextid%253DwwXIfr&rdid=SaMNb22TopmDHiJE "HTTP/1.1 400 Bad Request"
+HTTP Request: GET https://r.jina.ai/http://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1296416695831366%26id%3D100063891431910%26mibextid%3DwwXIfr%26rdid%3DSaMNb22TopmDHiJE%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1Co4WMG6iL%252F%253Fmibextid%253DwwXIfr&rdid=SaMNb22TopmDHiJE "HTTP/1.1 200 OK"
+HTTP Request: GET https://r.jina.ai/http://www.facebook.com/share/v/1Co4WMG6iL/?mibextid=wwXIfr "HTTP/1.1 200 OK"
+HTTP Request: GET https://r.jina.ai/http://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1296416695831366%26id%3D100063891431910%26mibextid%3DwwXIfr%26rdid%3DSaMNb22TopmDHiJE%26share_url%3Dhttps%253A%252F%252Fwww.facebook.com%252Fshare%252Fv%252F1Co4WMG6iL%252F%253Fmibextid%253DwwXIfr&rdid=SaMNb22TopmDHiJE "HTTP/1.1 200 OK"
+HTTP Request: GET https://r.jina.ai/http://www.facebook.com/share/v/1Co4WMG6iL/?mibextid=wwXIfr "HTTP/1.1 200 OK"
+{"ts": "2026-02-23T13:52:05.192797+00:00", "event": "facebook.extract.error", "request_id": "f1d94f585c28", "url": "https://www.facebook.com/share/v/1Co4WMG6iL/?mibextid=wwXIfr", "error_code": "PARSE_FAILED", "error_message": "Facebook returned a login wall/private page. Public fields are unavailable for this URL. Final target: https://www.facebook.com/story.php?story_fbid=1296416695831366&id=100063891431910&mibextid=wwXIfr&rdid=SaMNb22TopmDHiJE&share_url=https://www.facebook.com/share/v/1Co4WMG6iL/?mibextid=wwXIfr Set FACEBOOK_COOKIE to scrape login-required posts."}
+{"ts": "2026-02-23T13:52:05.193891+00:00", "event": "http.request", "request_id": "f1d94f585c28", "method": "POST", "path": "/api/facebook/extract", "status": 502, "client_ip": "127.0.0.1", "duration_ms": 46143}

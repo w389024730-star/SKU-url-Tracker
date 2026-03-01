@@ -1,0 +1,8 @@
+INFO:     Started server process [31468]
+INFO:     Waiting for application startup.
+{"ts": "2026-02-21T14:36:25.032033+00:00", "event": "track.scheduler.start"}
+INFO:     Application startup complete.
+ERROR:    [Errno 10048] error while attempting to bind on address ('127.0.0.1', 8000): 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+INFO:     Waiting for application shutdown.
+{"ts": "2026-02-21T14:36:25.034033+00:00", "event": "track.scheduler.stop"}
+INFO:     Application shutdown complete.

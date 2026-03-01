@@ -1,0 +1,15 @@
+INFO:     Started server process [19632]
+INFO:     Waiting for application startup.
+{"ts": "2026-02-21T14:39:03.230834+00:00", "event": "track.scheduler.start"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+HTTP Request: GET https://youtu.be/dQw4w9WgXcQ "HTTP/1.1 303 See Other"
+HTTP Request: GET https://www.youtube.com/watch?v=dQw4w9WgXcQ&feature=youtu.be "HTTP/1.1 200 OK"
+{"ts": "2026-02-21T14:39:36.173684+00:00", "event": "youtube.extract.success", "request_id": "7995b5ccafd5", "url": "https://youtu.be/dQw4w9WgXcQ", "video_id": "dQw4w9WgXcQ", "comments": 2400000, "cache_hit": false, "duration_ms": 1429}
+{"ts": "2026-02-21T14:39:36.174682+00:00", "event": "http.request", "request_id": "7995b5ccafd5", "method": "POST", "path": "/api/youtube/extract", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 1430}
+HTTP Request: GET https://youtu.be/dQw4w9WgXcQ "HTTP/1.1 303 See Other"
+HTTP Request: GET https://www.youtube.com/shorts/jNQXAC9IVRw "HTTP/1.1 303 See Other"
+HTTP Request: GET https://www.youtube.com/watch?v=jNQXAC9IVRw "HTTP/1.1 200 OK"
+HTTP Request: GET https://www.youtube.com/watch?v=dQw4w9WgXcQ&feature=youtu.be "HTTP/1.1 200 OK"
+{"ts": "2026-02-21T14:39:50.505052+00:00", "event": "youtube.extract.batch", "request_id": "d4c8220582b7", "total": 2, "success": 2, "failed": 0, "duration_ms": 3080}
+{"ts": "2026-02-21T14:39:50.505052+00:00", "event": "http.request", "request_id": "d4c8220582b7", "method": "POST", "path": "/api/youtube/extract-batch", "status": 200, "client_ip": "127.0.0.1", "duration_ms": 3082}

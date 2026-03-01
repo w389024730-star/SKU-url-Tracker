@@ -1,0 +1,801 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Brand SKU Tracker</title>
+<link rel="icon" type="image/png" href="/growth.png" />
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap");
+:root{--bg:#eef3f8;--panel:#0d1d2b;--card:#fff;--line:#d8e2ef;--text:#14283b;--muted:#6a7f95;--brand:#ff6b2c;--ok:#18794e;--err:#b42318;--tt:#111827;--yt:#dc2626;--fb:#2563eb;--ig:#ea580c}
+*{box-sizing:border-box}body{margin:0;font-family:"Manrope","Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 95% -10%,#d7e8ff 0,transparent 42%),radial-gradient(circle at 0 110%,#ffe5d6 0,transparent 35%),var(--bg)}
+.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+aside{background:linear-gradient(180deg,var(--panel),#0a1622);color:#edf3fb;padding:18px;display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;border-right:1px solid rgba(255,255,255,.08)}
+.logo{padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(145deg,rgba(255,107,44,.2),rgba(255,255,255,.03))}
+.logo h2{margin:0;font-family:"Archivo",sans-serif;font-size:18px}.logo p{margin:8px 0 0;font-size:12px;line-height:1.5;color:rgba(237,243,251,.8)}
+.nav,.brand-tabs{display:grid;gap:8px}.nav button,.brand-tabs button{height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#edf3fb;font-weight:700;cursor:pointer}
+.nav button.active,.brand-tabs button.active{background:rgba(255,107,44,.22);border-color:rgba(255,139,82,.8)}
+.foot{border-top:1px dashed rgba(255,255,255,.18);padding-top:10px;color:rgba(237,243,251,.68);font-size:12px;line-height:1.5}
+main{padding:18px;display:grid;gap:12px}.view{display:grid;gap:12px}.hide{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 10px 26px rgba(14,31,50,.09)}
+.hero{background:linear-gradient(125deg,rgba(255,107,44,.1),rgba(37,99,235,.04)),var(--card)}
+h1,h2,h3,p{margin:0}h1{font-family:"Archivo",sans-serif;font-size:30px;line-height:1.06}h2{font-size:20px}h3{font-size:16px}
+.sub{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.5}
+.tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid #ffd9c4;background:#fff4ed;color:#9a3f12;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.kpi{border:1px solid var(--line);border-radius:10px;background:#fbfdff;padding:10px}.kpi .k{font-size:12px;color:var(--muted)}.kpi .v{margin-top:4px;font-size:22px;font-weight:800}
+.brandsum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.box{border:1px solid var(--line);border-radius:10px;background:#f9fcff;padding:11px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.btn{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.s{background:#edf3fb;color:#20486f;border-color:#d8e4f4}.btn.d{background:#fff1f2;color:#b42318;border-color:#fecdd3}
+.badge{border:1px solid #dae7f8;background:#f3f8ff;color:#25537c;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800}
+.skus{display:grid;gap:10px}.sku{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;display:grid;gap:9px}
+.sku-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.sku-left{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:240px}
+.sku-name{height:34px;min-width:210px;border:1px solid var(--line);border-radius:8px;padding:0 9px;font:inherit;font-weight:700;background:#fbfdff;color:var(--text)}
+.grid{display:grid;grid-template-columns:1.3fr 210px 130px;gap:8px;align-items:start}
+textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px;background:#fbfdff;color:var(--text)}textarea{min-height:108px;resize:vertical;padding:9px;line-height:1.45}select{height:36px;padding:0 8px}
+label{display:grid;gap:6px;color:var(--muted);font-size:12px}.ctrl{display:grid;gap:7px}.ctrl-line{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;background:#fbfdff;padding:8px;font-size:12px;color:var(--muted)}.ctrl-line input{width:16px;height:16px;accent-color:var(--brand)}
+.status{min-height:18px;font-size:12px;color:var(--muted)}.status.ok{color:var(--ok)}.status.err{color:var(--err)}
+.empty{border:1px dashed #c9d8ea;background:#f8fbff;border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.plats{display:grid;gap:8px}.plat{border:1px solid var(--line);border-radius:10px;background:#fcfdff;padding:8px}.plat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.chip{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:900;color:#fff}.chip.tiktok{background:var(--tt)}.chip.youtube{background:var(--yt)}.chip.facebook{background:var(--fb)}.chip.instagram{background:var(--ig)}
+.rows{display:grid;gap:7px}.row{border:1px solid #e4ecf7;border-radius:9px;background:#fff;padding:8px;display:grid;gap:5px}.row-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.row-id{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.row-x{width:18px;height:18px;border:1px solid #fecaca;border-radius:999px;background:#fff1f2;color:#b42318;font-size:12px;line-height:1;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.row-x:hover{background:#fee2e2}
+.st{border-radius:999px;padding:2px 8px;font-size:10px;font-weight:900}.st.ok{background:#dcfce7;color:#166534}.st.err{background:#fee4e2;color:#b42318}.st.pending{background:#ffedd5;color:#9a3412}
+.title{font-size:13px;font-weight:700;line-height:1.45;word-break:break-word}.metas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.m{border:1px solid #e7eef8;border-radius:8px;background:#f8fbff;padding:5px}.m .k{font-size:10px;color:var(--muted)}.m .v{margin-top:3px;font-size:12px;font-weight:800;color:#1a486f;word-break:break-all}
+.link{font-size:12px;color:#255f96;text-decoration:none;word-break:break-all}.link:hover{text-decoration:underline}
+.demo-form{display:grid;grid-template-columns:minmax(0,1fr) 110px 140px;gap:8px;align-items:end}
+.demo-form input,.demo-form select{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px;background:#fbfdff;color:var(--text);padding:0 10px}
+.demo-result{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fafdff;padding:10px;display:grid;gap:10px}
+.demo-cover{border:1px solid #dbe8f7;border-radius:10px;background:#fff;min-height:120px;display:grid;place-items:center;overflow:hidden}
+.demo-cover img{display:block;width:100%;max-height:240px;object-fit:cover}
+.demo-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.demo-field{border:1px solid #e7eef8;border-radius:8px;background:#fff;padding:6px}
+.demo-field .k{font-size:10px;color:var(--muted)}
+.demo-field .v{margin-top:3px;font-size:12px;font-weight:800;color:#1a486f;word-break:break-all}
+.demo-pills{display:flex;flex-wrap:wrap;gap:6px}
+.demo-pill{border:1px solid #d8e5f6;background:#f4f8ff;color:#1f4f7c;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800}
+@media(max-width:1140px){.app{grid-template-columns:1fr}aside{position:static}.grid{grid-template-columns:1fr}.kpis,.brandsum,.metas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1140px){.demo-form{grid-template-columns:1fr}.demo-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){main{padding:12px}.kpis,.brandsum,.metas{grid-template-columns:1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">
+      <h2>Brand SKU Tracker@sam</h2>
+      <p>第一栏首页，第二栏品牌。品牌内按 SKU 建模块，自动识别 FB/TT/YTB/INS 并分类展示。</p>
+    </div>
+    <div class="nav" id="menuNav">
+      <button data-menu="home">首页</button>
+      <button data-menu="brands">品牌</button>
+    </div>
+    <div class="brand-tabs" id="brandTabs"></div>
+    <div class="foot">支持平台：TikTok / YouTube / Facebook / Instagram</div>
+  </aside>
+  <main>
+    <section id="homeView" class="view"></section>
+    <section id="brandView" class="view hide"></section>
+  </main>
+</div>
+<script>
+const KEY="brand-sku-workspace-v1";
+const BRANDS=["mibro","70mai"];
+const PLAT={
+  tiktok:{label:"TikTok",ep:"/api/tiktok/extract-batch",cls:"tiktok"},
+  youtube:{label:"YouTube",ep:"/api/youtube/extract-batch",cls:"youtube"},
+  facebook:{label:"Facebook",ep:"/api/facebook/extract-batch",cls:"facebook"},
+  instagram:{label:"Instagram",ep:"/api/instagram/extract-batch",cls:"instagram"}
+};
+const menuNav=document.getElementById("menuNav");
+const brandTabs=document.getElementById("brandTabs");
+const homeView=document.getElementById("homeView");
+const brandView=document.getElementById("brandView");
+let state=loadState();
+function createDemoState(){return{url:"",region:"TH",loading:false,status:"",statusType:"",platform:"",requestId:"",error:"",result:null};}
+const demoState=createDemoState();
+const brandDemoStates=BRANDS.reduce((acc,b)=>{acc[b]=createDemoState();return acc;},{});
+function initState(){return{activeMenu:"home",activeBrand:"mibro",brands:{mibro:{name:"mibro",skus:[]},"70mai":{name:"70mai",skus:[]}}};}
+function loadState(){try{const raw=localStorage.getItem(KEY);if(!raw)return initState();const s=JSON.parse(raw);const d=initState();d.activeMenu=s.activeMenu==="brands"?"brands":"home";d.activeBrand=BRANDS.includes(s.activeBrand)?s.activeBrand:"mibro";BRANDS.forEach(b=>{const arr=Array.isArray(s?.brands?.[b]?.skus)?s.brands[b].skus:[];d.brands[b].skus=arr.map(sanitizeSku);});return d;}catch{return initState();}}
+function saveState(){const c=JSON.parse(JSON.stringify(state));BRANDS.forEach(b=>c.brands[b].skus.forEach(x=>delete x.loading));localStorage.setItem(KEY,JSON.stringify(c));}
+function uid(p){return`${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,7)}`;}
+function sanitizeSku(x){const n=v=>Number.isFinite(Number(v))?Number(v):null;const s={id:String(x?.id||uid("sku")),name:String(x?.name||"SKU"),inputText:String(x?.inputText||""),region:["TH","US","SG","ID","MY","VN"].includes(String(x?.region||"").toUpperCase())?String(x.region).toUpperCase():"TH",forceRefresh:!!x?.forceRefresh,loading:false,status:String(x?.status||""),statusType:["ok","err"].includes(x?.statusType)?x.statusType:"",lastRunAt:x?.lastRunAt||null,groups:{tiktok:[],youtube:[],facebook:[],instagram:[]}};
+Object.keys(s.groups).forEach(p=>{const rows=Array.isArray(x?.groups?.[p])?x.groups[p]:[];s.groups[p]=rows.map(r=>({uniqueKey:String(r?.uniqueKey||uid("r")),platform:p,url:String(r?.url||""),success:!!r?.success,pending:!!r?.pending,idLabel:String(r?.idLabel||"-"),title:String(r?.title||""),description:String(r?.description||""),author:String(r?.author||""),accountName:String(r?.accountName||""),accountId:String(r?.accountId||""),followers:n(r?.followers),posts:n(r?.posts),viewRate:String(r?.viewRate||""),engagementRate:String(r?.engagementRate||""),cover:String(r?.cover||""),publishedAt:r?.publishedAt||null,extractedAt:r?.extractedAt||new Date().toISOString(),metrics:{views:n(r?.metrics?.views),likes:n(r?.metrics?.likes),comments:n(r?.metrics?.comments),shares:n(r?.metrics?.shares),favorites:n(r?.metrics?.favorites)},error:String(r?.error||""),rawRequestId:String(r?.rawRequestId||"")}));});return s;}
+function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;");}
+function n(v){
+  if(v===null||v===undefined)return null;
+  if(typeof v==="string"&&!v.trim())return null;
+  return Number.isFinite(Number(v))?Number(v):null;
+}
+function fn(v){const t=n(v);return t===null?"-":t.toLocaleString("en-US");}
+function ft(v){if(!v)return"-";const d=new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleString("zh-CN",{hour12:false});}
+function cleanInputUrl(raw){let t=String(raw||"").trim();t=t.replace(/^[\s"'`]+|[\s"'`,;]+$/g,"");if((t.startsWith("[")&&t.endsWith("]"))||(t.startsWith("(")&&t.endsWith(")"))){t=t.slice(1,-1).trim();t=t.replace(/^[\s"'`]+|[\s"'`,;]+$/g,"");}return t;}
+function parseUrls(text){return [...new Set(String(text||"").split(/\r?\n/).map(cleanInputUrl).filter(Boolean))];}
+function detect(url){const u=String(url||"").toLowerCase();if(u.includes("tiktok.com"))return"tiktok";if(u.includes("youtube.com")||u.includes("youtu.be"))return"youtube";if(u.includes("facebook.com")||u.includes("fb.watch"))return"facebook";if(u.includes("instagram.com"))return"instagram";return null;}
+function getBrand(k){return state.brands[k];}
+function rowKey(row){return `${row?.platform||""}::${String(row?.url||"").trim().toLowerCase()}`;}
+function merge(oldRows,newRows){const m=new Map(oldRows.map(x=>[rowKey(x),x]));newRows.forEach(x=>m.set(rowKey(x),x));return [...m.values()].sort((a,b)=>new Date(b.extractedAt||0)-new Date(a.extractedAt||0));}
+function normalize(platform,item,req){const fail={uniqueKey:`${platform}::${item?.url||uid("u")}`,platform,url:item?.url||"",success:false,pending:false,idLabel:"-",title:"",description:"",author:"",accountName:"",accountId:"",followers:null,posts:null,viewRate:"",engagementRate:"",cover:"",publishedAt:null,extractedAt:new Date().toISOString(),metrics:{views:null,likes:null,comments:null,shares:null,favorites:null},error:item?.error?.message||"抓取失败",rawRequestId:req||""};
+if(!item?.success||!item?.data)return fail;const d=item.data;const views=n(d?.stats?.views);const likes=n(d?.stats?.likes);const comments=n(d?.stats?.comments);const shares=n(d?.stats?.shares);const favorites=n(d?.stats?.favorites);const followers=n(d?.author?.followers||d?.author?.subscribers);const posts=n(d?.author?.posts||d?.author?.videos||d?.author?.video_count);const interactions=nz(likes)+nz(comments)+nz(shares)+nz(favorites);const viewRate=pct(views,followers);const engagementRate=pct(interactions,views);
+if(platform==="tiktok")return{uniqueKey:`tiktok::${d.video_id||item.url}`,platform,url:item.url||d.input_url||d.resolved_url||"",success:true,pending:false,idLabel:d.video_id||"-",title:d.description||"",description:d.description||"",author:d?.author?.unique_id||d?.author?.nickname||"",accountName:firstNotBlank(d?.author?.nickname,d?.author?.unique_id)||"",accountId:firstNotBlank(d?.author?.unique_id,d?.author?.id)||"",followers,posts,viewRate,engagementRate,cover:firstNotBlank(d?.video?.cover,d?.video?.dynamic_cover)||"",publishedAt:d.create_time_iso_utc||null,extractedAt:d.extracted_at_utc||new Date().toISOString(),metrics:{views,likes,comments,shares,favorites},error:"",rawRequestId:req||""};
+if(platform==="youtube")return{uniqueKey:`youtube::${d.video_id||item.url}`,platform,url:item.url||d.input_url||d.resolved_url||"",success:true,pending:false,idLabel:d.video_id||"-",title:d.title||"",description:normalizeDescription("youtube",d.description)||"",author:d?.author?.name||"",accountName:firstNotBlank(d?.author?.name,d?.author?.channel_name)||"",accountId:firstNotBlank(d?.author?.id,d?.author?.channel_id)||"",followers,posts,viewRate,engagementRate,cover:firstNotBlank(d?.video?.cover)||"",publishedAt:d.published_time_iso_utc||null,extractedAt:d.extracted_at_utc||new Date().toISOString(),metrics:{views,likes,comments,shares:null,favorites:null},error:"",rawRequestId:req||""};
+if(platform==="facebook")return{uniqueKey:`facebook::${d.post_id||item.url}`,platform,url:item.url||d.input_url||d.resolved_url||"",success:true,pending:false,idLabel:d.post_id||"-",title:d.title||d.description||"",description:d.description||d.title||"",author:d?.author?.name||"",accountName:firstNotBlank(d?.author?.name)||"",accountId:firstNotBlank(d?.author?.id)||"",followers,posts,viewRate,engagementRate,cover:firstNotBlank(d?.media?.cover)||"",publishedAt:d.published_time_iso_utc||null,extractedAt:d.extracted_at_utc||new Date().toISOString(),metrics:{views,likes,comments,shares,favorites:null},error:"",rawRequestId:req||""};
+return{uniqueKey:`instagram::${d.shortcode||item.url}`,platform,url:item.url||d.input_url||d.resolved_url||"",success:true,pending:false,idLabel:d.shortcode||"-",title:d.title||d.description||"",description:d.description||d.title||"",author:d?.author?.username||"",accountName:firstNotBlank(d?.author?.username,d?.author?.name)||"",accountId:firstNotBlank(d?.author?.id,d?.author?.username)||"",followers,posts,viewRate,engagementRate,cover:firstNotBlank(d?.media?.cover)||"",publishedAt:d.published_time_iso_utc||null,extractedAt:d.extracted_at_utc||new Date().toISOString(),metrics:{views,likes,comments,shares:null,favorites:null},error:"",rawRequestId:req||""};}
+function pendingRow(platform,url){return{uniqueKey:`${platform}::${url}`,platform,url,success:false,pending:true,idLabel:"-",title:"抓取中...",description:"",author:"-",accountName:"",accountId:"",followers:null,posts:null,viewRate:"",engagementRate:"",cover:"",publishedAt:null,extractedAt:new Date().toISOString(),metrics:{views:null,likes:null,comments:null,shares:null,favorites:null},error:"",rawRequestId:""};}
+function upsertRow(sku,platform,row){sku.groups[platform]=merge(sku.groups[platform],[row]);}
+function summary(){let sku=0,total=0,ok=0,fail=0;BRANDS.forEach(b=>{getBrand(b).skus.forEach(s=>{sku++;Object.keys(PLAT).forEach(p=>{(s.groups[p]||[]).forEach(r=>{total++;if(r?.pending)return;if(r.success)ok++;else fail++;});});});});return{sku,total,ok,fail};}
+function hasValue(v){if(v===null||v===undefined)return false;if(typeof v==="string"&&!v.trim())return false;return true;}
+function clipText(v,max=220){const t=String(v??"").trim();if(!t)return"";return t.length>max?`${t.slice(0,max)}...`:t;}
+function nz(v){const t=n(v);return t===null?0:t;}
+function pct(num,den){const a=n(num);const b=n(den);if(a===null||b===null||b<=0)return"-";return`${((a/b)*100).toFixed(2)}%`;}
+function firstNotBlank(...vals){for(const v of vals){if(v===null||v===undefined)continue;const s=String(v).trim();if(s)return s;}return null;}
+function normalizeDescription(platform,text){const raw=String(text??"").replace(/\s+/g," ").trim();if(!raw)return"";if(platform==="youtube"){const generic="Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.";const genericNoDot=generic.slice(0,-1);if(raw===generic||raw===genericNoDot)return"";}return raw;}
+function pickDemoCover(platform,d){if(platform==="tiktok")return d?.video?.cover||d?.video?.dynamic_cover||null;if(platform==="youtube")return d?.video?.cover||null;if(platform==="facebook")return d?.media?.cover||null;if(platform==="instagram")return d?.media?.cover||null;return null;}
+function pickDemoCoverRenderUrl(platform,url){if(!url)return null;if(platform==="instagram")return`/api/image-proxy?url=${encodeURIComponent(url)}`;return url;}
+function pickDemoAuthor(platform,d){if(platform==="tiktok")return d?.author?.unique_id||d?.author?.nickname||null;if(platform==="youtube")return d?.author?.name||null;if(platform==="facebook")return d?.author?.name||null;if(platform==="instagram")return d?.author?.username||null;return null;}
+function pickDemoId(platform,d){if(platform==="tiktok")return d?.video_id||null;if(platform==="youtube")return d?.video_id||null;if(platform==="facebook")return d?.post_id||null;if(platform==="instagram")return d?.shortcode||null;return null;}
+function pickDemoTitle(platform,d){if(platform==="tiktok")return d?.description||null;if(platform==="youtube")return d?.title||null;if(platform==="facebook")return d?.description||d?.title||null;if(platform==="instagram")return d?.title||d?.description||null;return null;}
+function pickDemoPublished(platform,d){if(platform==="tiktok")return d?.create_time_iso_utc||null;return d?.published_time_iso_utc||null;}
+function pickDemoAccountName(platform,d){
+  if(platform==="tiktok")return firstNotBlank(d?.author?.nickname,d?.author?.unique_id);
+  if(platform==="youtube")return firstNotBlank(d?.author?.name,d?.author?.channel_name);
+  if(platform==="facebook")return firstNotBlank(d?.author?.name);
+  if(platform==="instagram")return firstNotBlank(d?.author?.username,d?.author?.name);
+  return null;
+}
+function pickDemoAccountId(platform,d){
+  if(platform==="tiktok")return firstNotBlank(d?.author?.unique_id,d?.author?.id);
+  if(platform==="youtube")return firstNotBlank(d?.author?.id,d?.author?.channel_id);
+  if(platform==="facebook")return firstNotBlank(d?.author?.id);
+  if(platform==="instagram")return firstNotBlank(d?.author?.id,d?.author?.username);
+  return null;
+}
+function pickDemoFollowers(platform,d){
+  if(platform==="tiktok")return n(d?.author?.followers);
+  if(platform==="youtube")return n(d?.author?.followers||d?.author?.subscribers);
+  if(platform==="facebook")return n(d?.author?.followers);
+  if(platform==="instagram")return n(d?.author?.followers);
+  return null;
+}
+function pickDemoPosts(platform,d){
+  if(platform==="tiktok")return n(d?.author?.videos);
+  if(platform==="youtube")return n(d?.author?.videos||d?.author?.video_count);
+  if(platform==="facebook")return n(d?.author?.posts);
+  if(platform==="instagram")return n(d?.author?.posts);
+  return null;
+}
+function renderDemoResult(ds){
+  if(ds.loading)return '<div class="empty">演示抓取中，请稍候...</div>';
+  if(ds.error)return `<div class="empty" style="text-align:left"><div class="st err">失败</div><p class="sub" style="margin-top:8px">${esc(ds.error)}</p>${ds.requestId?`<p class="sub">请求ID：<code>${esc(ds.requestId)}</code></p>`:""}</div>`;
+  if(!ds.result)return '<div class="empty">输入一条链接并点击“演示抓取”，可查看当前链接可抓取字段（含封面）。</div>';
+  const platform=ds.result.platform;
+  const d=ds.result.data||{};
+  const cover=pickDemoCover(platform,d);
+  const coverRenderUrl=pickDemoCoverRenderUrl(platform,cover);
+  const title=pickDemoTitle(platform,d);
+  const accountName=pickDemoAccountName(platform,d)||"-";
+  const accountId=pickDemoAccountId(platform,d)||"-";
+  const followers=pickDemoFollowers(platform,d);
+  const posts=pickDemoPosts(platform,d);
+  const views=n(d?.stats?.views);
+  const interactions=nz(d?.stats?.likes)+nz(d?.stats?.comments)+nz(d?.stats?.shares)+nz(d?.stats?.favorites);
+  const fieldsBase=[
+    ["平台",PLAT[platform]?.label||platform||"-"],
+    ["帖子ID",pickDemoId(platform,d)||"-"],
+    ["作者",pickDemoAuthor(platform,d)||"-"],
+    ["账号名称",accountName],
+    ["账号ID",accountId],
+    ["粉丝数",fn(followers)],
+    ["发帖数",fn(posts)],
+    ["观看率",pct(views,followers)],
+    ["互动率",pct(interactions,views)],
+    ["发布时间",ft(pickDemoPublished(platform,d))],
+    ["播放",fn(d?.stats?.views)],
+    ["点赞",fn(d?.stats?.likes)],
+    ["评论",fn(d?.stats?.comments)],
+    ["分享",fn(d?.stats?.shares)],
+    ["收藏",fn(d?.stats?.favorites)],
+    ["抓取时间",ft(d?.extracted_at_utc)],
+    ["抓取方式",d?.fetch_method||"-"],
+    ["请求ID",ds.requestId||"-"],
+  ];
+  const fields=fieldsBase;
+  const pills=["标题","描述","作者","账号名称","账号ID","粉丝数","发帖数","观看率","互动率","发布时间","播放","点赞","评论","分享","收藏","封面","请求ID"];
+  const description=normalizeDescription(platform,d?.description||null)||null;
+  const resolvedUrl=d?.resolved_url||ds.result.url||"-";
+  const coverBlock=cover?`<a class="link" target="_blank" rel="noopener" href="${esc(cover)}"><img src="${esc(coverRenderUrl||cover)}" alt="cover"/></a>`:'<div class="sub">该链接未返回封面字段</div>';
+  return `<section class="demo-result">
+<div class="head"><div style="display:flex;align-items:center;gap:8px"><span class="chip ${esc(PLAT[platform]?.cls||"")}" style="text-transform:none">${esc(PLAT[platform]?.label||platform||"未知平台")}</span><span class="badge">演示结果</span></div><a class="link" target="_blank" rel="noopener" href="${esc(resolvedUrl)}">${esc(resolvedUrl)}</a></div>
+<div class="demo-pills">${pills.map(x=>`<span class="demo-pill">${esc(x)}</span>`).join("")}</div>
+<div class="demo-cover">${coverBlock}</div>
+${hasValue(title)?`<div class="title">${esc(clipText(title,320))}</div>`:""}
+${hasValue(description)?`<div class="sub">${esc(clipText(description,420))}</div>`:""}
+<div class="sub">观看率 = 播放 / 粉丝；互动率 = (点赞+评论+分享+收藏) / 播放</div>
+<div class="demo-fields">${fields.map(([k,v])=>`<div class="demo-field"><div class="k">${esc(k)}</div><div class="v">${esc(String(v??"-"))}</div></div>`).join("")}</div>
+</section>`;
+}
+function renderHomeDemoResult(){return renderDemoResult(demoState);}
+function renderBrandDemoResult(){return renderDemoResult(brandDemoStates[state.activeBrand]||createDemoState());}
+async function runDemo(ds){
+  if(ds.loading)return;
+  const url=cleanInputUrl(ds.url);
+  ds.url=url;
+  if(!url){
+    ds.error="请先输入一条链接。";
+    ds.status="请输入链接后再抓取。";
+    ds.statusType="err";
+    ds.result=null;
+    render();
+    return;
+  }
+  const platform=detect(url);
+  if(!platform){
+    ds.error="未识别到平台。当前仅支持 TikTok / YouTube / Facebook / Instagram。";
+    ds.status="链接平台未识别。";
+    ds.statusType="err";
+    ds.result=null;
+    render();
+    return;
+  }
+  ds.loading=true;
+  ds.platform=platform;
+  ds.error="";
+  ds.result=null;
+  ds.requestId="";
+  ds.status=`正在抓取 ${PLAT[platform].label} 演示数据...`;
+  ds.statusType="";
+  render();
+  const out=await requestExtractWithRetry(platform,url,{region:ds.region,forceRefresh:true});
+  ds.requestId=out.requestId||"";
+  if(!out.ok){
+    const retryMsg=out.retries>0?`（已重试${out.retries}次）`:"";
+    ds.error=`${out.error||`${PLAT[platform].label} 抓取失败`}${retryMsg}`;
+    ds.status=`${PLAT[platform].label} 抓取失败`;
+    ds.statusType="err";
+  }else{
+    ds.result={platform,url,data:out.data||{}};
+    ds.status=`${PLAT[platform].label} 抓取成功${out.retries>0?`（重试${out.retries}次）`:""}`;
+    ds.statusType="ok";
+  }
+  ds.loading=false;
+  render();
+}
+async function runHomeDemo(){await runDemo(demoState);}
+async function runBrandDemo(){const ds=brandDemoStates[state.activeBrand];if(ds)await runDemo(ds);}
+function renderSidebar(){menuNav.querySelectorAll("button").forEach(btn=>btn.classList.toggle("active",btn.dataset.menu===state.activeMenu));brandTabs.innerHTML=BRANDS.map(b=>`<button data-brand="${b}" class="${state.activeBrand===b?"active":""}">${b}</button>`).join("");brandTabs.classList.toggle("hide",state.activeMenu!=="brands");}
+function renderHome(){const s=summary();const bs=BRANDS.map(b=>{let c=0;getBrand(b).skus.forEach(x=>Object.keys(PLAT).forEach(p=>c+=(x.groups[p]||[]).length));return`<div class="box"><div class="head"><h3>${esc(b)}</h3><span class="badge">${getBrand(b).skus.length} SKU</span></div><p class="sub">已归档 ${c} 条抓取数据。</p></div>`;}).join("");
+homeView.innerHTML=`
+<section class="card hero">
+  <h1>品牌社媒帖子追踪台</h1>
+  <p class="sub">左侧第一栏是首页，第二栏是品牌。品牌内按 SKU 新建模块，输入链接后自动识别平台并抓取，按平台分类展示。</p>
+  <div class="tags"><span class="tag">mibro</span><span class="tag">70mai</span><span class="tag">SKU 模块</span><span class="tag">自动识别平台</span><span class="tag">平台分组</span></div>
+</section>
+<section class="card"><div class="kpis"><div class="kpi"><div class="k">品牌数</div><div class="v">${BRANDS.length}</div></div><div class="kpi"><div class="k">SKU 总数</div><div class="v">${s.sku}</div></div><div class="kpi"><div class="k">抓取记录</div><div class="v">${s.total}</div></div><div class="kpi"><div class="k">成功 / 失败</div><div class="v" style="font-size:18px">${s.ok} / ${s.fail}</div></div></div></section>
+<section class="card"><h2>品牌总览</h2><p class="sub">默认品牌包含 mibro 和 70mai。</p><div class="brandsum" style="margin-top:10px">${bs}</div></section>
+<section class="card">
+  <h2>抓取演示区</h2>
+  <p class="sub">输入一条链接可即时查看该链接可抓取的数据字段，包含封面图。</p>
+  <div class="demo-form" style="margin-top:10px">
+    <label>链接输入
+      <input data-home-action="demo-url" type="text" value="${esc(demoState.url||"")}" placeholder="粘贴 TikTok / YouTube / Facebook / Instagram 链接"/>
+    </label>
+    <label>TikTok 区域
+      <select data-home-action="demo-region">${["TH","US","SG","ID","MY","VN"].map(r=>`<option value="${r}" ${demoState.region===r?"selected":""}>${r}</option>`).join("")}</select>
+    </label>
+    <button class="btn p" data-home-action="run-demo" ${demoState.loading?"disabled":""}>${demoState.loading?"抓取中...":"演示抓取"}</button>
+  </div>
+  <div class="status ${demoState.statusType||""}" style="margin-top:8px">${esc(demoState.status||"")}</div>
+  ${renderHomeDemoResult()}
+</section>`;
+}
+function fbMetricLead(text){const t=String(text||"").toLowerCase();if(!t)return false;const keys=["view","views","reaction","reactions","like","likes","comment","comments","share","shares","播放","观看","心情","评论","分享","รับชม","ถูกใจ","ความเห็น","แชร์"];if(keys.some(k=>t.includes(k)))return true;return /·/.test(t)&&/[0-9]/.test(t);}
+function cleanFbPrefix(text){let t=String(text||"").replace(/\u00a0/g," ").replace(/\u202f/g," ").trim();if(!t)return"";if(t.includes("|")){const parts=t.split("|").map(x=>x.trim()).filter(Boolean);if(parts.length>=2&&fbMetricLead(parts[0]))t=parts.slice(1).join(" | ").trim();}const thaiIdx=t.search(/[\u0E00-\u0E7F]/);if(thaiIdx>0){const lead=t.slice(0,thaiIdx).trim();if((/[0-9]/.test(lead)&&/[\u1000-\u109F]/.test(lead))||fbMetricLead(lead))t=t.slice(thaiIdx).trim();}return t.replace(/^[|·•\-: ]+/,"").trim();}
+function fbAuthorFromTitle(text){const t=String(text||"").trim();if(!t||!t.includes("|"))return"";const parts=t.split("|").map(x=>x.trim()).filter(Boolean);if(parts.length<2)return"";const a=parts[parts.length-1];if(!a||a.length>40)return"";if(/[#:]/.test(a)||/https?:\/\//i.test(a))return"";if(fbMetricLead(a))return"";return a;}
+function fbAuthorFromUrl(url){try{const u=new URL(String(url||""));const host=(u.hostname||"").toLowerCase();if(!host.includes("facebook.com"))return"";const parts=(u.pathname||"").split("/").filter(Boolean);if(parts.length<2)return"";const first=(parts[0]||"").trim();const second=(parts[1]||"").toLowerCase();const postKinds=["reel","videos","posts","watch"];if(!postKinds.includes(second))return"";const reserved=["share","reel","watch","video.php","story.php","people","groups","events","marketplace","plugins","login"];if(!first||reserved.includes(first.toLowerCase()))return"";return first.replace(/[._-]+/g," ").trim();}catch{return"";}}
+function rowHtml(r){const st=r.pending?'<span class="st pending">抓取中</span>':(r.success?'<span class="st ok">成功</span>':'<span class="st err">失败</span>');let title=r.pending?"抓取中...":(r.title||(r.success?"无标题":r.error||"抓取失败"));let author=r.author||"-";if(r.platform==="facebook"){const rawTitle=title;title=cleanFbPrefix(title)||title;if((!r.author||r.author==="-"||!String(r.author).trim())&&!r.pending)author=fbAuthorFromTitle(rawTitle)||fbAuthorFromTitle(title)||fbAuthorFromUrl(r.url)||"-";}
+const rowDelete=`<button class="row-x" type="button" title="删除这条数据" data-action="delete-row" data-platform="${esc(r.platform||"")}" data-row-key="${esc(encodeURIComponent(rowKey(r)))}">×</button>`;
+if(r.pending||!r.success){return `<article class="row"><div class="row-top"><div class="row-id">${st} <span class="badge">ID: ${esc(r.idLabel||"-")}</span>${rowDelete}</div><div style="color:var(--muted)">${esc(ft(r.extractedAt))}</div></div><div class="title">${esc(title)}</div><div class="metas"><div class="m"><div class="k">作者</div><div class="v">${esc(author)}</div></div><div class="m"><div class="k">请求ID</div><div class="v">${esc(r.rawRequestId||"-")}</div></div></div><a class="link" target="_blank" rel="noopener" href="${esc(r.url||"#")}">${esc(r.url||"无链接")}</a></article>`;}
+const accountName=r.accountName||author||"-";
+const accountId=r.accountId||"-";
+const followers=n(r.followers);
+const posts=n(r.posts);
+const views=n(r?.metrics?.views);
+const likes=n(r?.metrics?.likes);
+const comments=n(r?.metrics?.comments);
+const shares=n(r?.metrics?.shares);
+const favorites=n(r?.metrics?.favorites);
+const interactions=nz(likes)+nz(comments)+nz(shares)+nz(favorites);
+const viewRate=r.viewRate||pct(views,followers);
+const engagementRate=r.engagementRate||pct(interactions,views);
+const description=normalizeDescription(r.platform,r.description)||"-";
+const cover=firstNotBlank(r.cover);
+const coverRenderUrl=pickDemoCoverRenderUrl(r.platform,cover);
+const coverBlock=cover?`<a class="link" target="_blank" rel="noopener" href="${esc(cover)}"><img src="${esc(coverRenderUrl||cover)}" alt="cover"/></a>`:'<div class="sub">该链接未返回封面字段</div>';
+const fields=[
+  ["标题",clipText(title,320)],
+  ["描述",clipText(description,420)],
+  ["作者",author],
+  ["账号名称",accountName],
+  ["账号ID",accountId],
+  ["粉丝数",fn(followers)],
+  ["发帖数",fn(posts)],
+  ["观看率",viewRate],
+  ["互动率",engagementRate],
+  ["发布时间",ft(r.publishedAt)],
+  ["播放",fn(views)],
+  ["点赞",fn(likes)],
+  ["评论",fn(comments)],
+  ["分享",fn(shares)],
+  ["收藏",fn(favorites)],
+  ["封面",cover?"有":"-"],
+  ["请求ID",r.rawRequestId||"-"]
+];
+return `<article class="row"><div class="row-top"><div class="row-id">${st} <span class="badge">ID: ${esc(r.idLabel||"-")}</span>${rowDelete}</div><div style="color:var(--muted)">${esc(ft(r.extractedAt))}</div></div><div class="demo-cover">${coverBlock}</div><div class="metas">${fields.map(([k,v])=>`<div class="m"><div class="k">${esc(k)}</div><div class="v">${esc(String(v??"-"))}</div></div>`).join("")}</div><a class="link" target="_blank" rel="noopener" href="${esc(r.url||"#")}">${esc(r.url||"无链接")}</a></article>`;}
+function platHtml(sku){const b=Object.keys(PLAT).map(p=>{const rows=sku.groups[p]||[];if(!rows.length)return"";const m=PLAT[p];return `<section class="plat"><div class="plat-head"><span class="chip ${m.cls}">${m.label}</span><span class="badge">${rows.length} 条</span></div><div class="rows">${rows.map(rowHtml).join("")}</div></section>`;}).filter(Boolean).join("");return b||'<div class="empty">这个 SKU 还没有数据。<br/>粘贴链接后点击“自动识别并抓取”。</div>'}
+function csvCell(v){const t=v===null||v===undefined?"":String(v);if(t.includes('"')||t.includes(",")||t.includes("\n")||t.includes("\r"))return`"${t.replace(/"/g,'""')}"`;return t;}
+function normalizeExportText(v,{preserveLineBreaks=true}={}){const raw=String(v??"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");if(!preserveLineBreaks){return raw.replace(/\n+/g," ").replace(/\s+/g," ").trim();}const lines=raw.split("\n").map(x=>x.replace(/[ \t]+/g," ").trim());return lines.join("\n").replace(/\n{3,}/g,"\n\n").trim();}
+function collectBrandExportRows(brandKey){
+  const brand=getBrand(brandKey);
+  const rows=[];
+  brand.skus.forEach(sku=>{
+    Object.keys(PLAT).forEach(p=>{
+      (sku.groups[p]||[]).forEach(r=>{
+        if(r?.pending)return;
+        const views=n(r?.metrics?.views);
+        const likes=n(r?.metrics?.likes);
+        const comments=n(r?.metrics?.comments);
+        const shares=n(r?.metrics?.shares);
+        const favorites=n(r?.metrics?.favorites);
+        const followers=n(r?.followers);
+        const posts=n(r?.posts);
+        const interactions=nz(likes)+nz(comments)+nz(shares)+nz(favorites);
+        rows.push({
+          "SKU":sku.name||"-",
+          "平台":PLAT[r.platform]?.label||r.platform||"-",
+          "帖子ID":r.idLabel||"-",
+          "作者":r.author||"-",
+          "账号名称":r.accountName||r.author||"-",
+          "账号ID":r.accountId||"-",
+          "粉丝数":followers===null?"-":followers,
+          "url":r.url||"-",
+          "发帖数":posts===null?"-":posts,
+          "观看率":r.viewRate||pct(views,followers),
+          "互动率":r.engagementRate||pct(interactions,views),
+          "发布时间":ft(r.publishedAt),
+          "播放":views===null?"-":views,
+          "点赞":likes===null?"-":likes,
+          "评论":comments===null?"-":comments,
+          "分享":shares===null?"-":shares,
+          "收藏":favorites===null?"-":favorites,
+          "标题":r.title||"-",
+          "描述":normalizeDescription(r.platform,r.description)||"-",
+          "抓取时间":ft(r.extractedAt)
+        });
+      });
+    });
+  });
+  return rows;
+}
+function exportBrandCsv(brandKey){
+  const headers=["SKU","平台","帖子ID","作者","账号名称","账号ID","粉丝数","url","发帖数","观看率","互动率","发布时间","播放","点赞","评论","分享","收藏","标题","描述","抓取时间"];
+  const rows=collectBrandExportRows(brandKey);
+  if(!rows.length){window.alert("当前品牌没有可导出的抓取数据。");return;}
+  const ts=new Date().toISOString().replace(/[-:T]/g,"").slice(0,14);
+  const brand=getBrand(brandKey);
+  if(typeof window!=="undefined"&&window.XLSX){
+    const aoa=[headers];
+    rows.forEach(r=>{aoa.push(headers.map(h=>normalizeExportText(r[h])));});
+    const ws=window.XLSX.utils.aoa_to_sheet(aoa);
+    ws["!cols"]=[
+      {wch:12},{wch:10},{wch:18},{wch:16},{wch:18},{wch:18},{wch:12},{wch:44},{wch:10},{wch:10},
+      {wch:10},{wch:20},{wch:12},{wch:10},{wch:10},{wch:10},{wch:10},{wch:28},{wch:40},{wch:20}
+    ];
+    const wb=window.XLSX.utils.book_new();
+    window.XLSX.utils.book_append_sheet(wb,ws,"导出数据");
+    window.XLSX.writeFile(wb,`${brand.name||brandKey}_export_${ts}.xlsx`);
+    return;
+  }
+  const lines=[headers.map(csvCell).join(",")];
+  rows.forEach(r=>lines.push(headers.map(h=>csvCell(normalizeExportText(r[h]))).join(",")));
+  const csv="\uFEFF"+lines.join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`${brand.name||brandKey}_export_${ts}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+async function requestExtractLoose(platform,url,{region="TH"}={}){
+  const endpoint=String(PLAT[platform]?.ep||"").replace("/extract-batch","/extract");
+  if(!endpoint)return{ok:false,error:"未识别平台接口",data:null,requestId:""};
+  const regions=platform==="tiktok"?[region,"US","SG","ID","MY","VN"]:["TH"];
+  const uniqRegions=[...new Set(regions.map(x=>String(x||"TH").toUpperCase()))];
+  const metricScore=(data)=>{
+    const d=data||{};
+    let score=0;
+    if(firstNotBlank(pickDemoId(platform,d)))score+=1;
+    if(n(pickDemoFollowers(platform,d))!==null)score+=1;
+    if(hasValue(pickDemoPublished(platform,d)))score+=1;
+    if(n(d?.stats?.views)!==null)score+=2;
+    if(n(d?.stats?.likes)!==null)score+=1;
+    if(n(d?.stats?.comments)!==null)score+=1;
+    if(n(d?.stats?.shares)!==null)score+=1;
+    return score;
+  };
+  let lastReq="";let lastMsg="抓取失败";let bestData=null;let bestScore=-1;let bestReq="";
+  for(const rg of uniqRegions){
+    for(let i=0;i<2;i++){
+      const body={url,force_refresh:true};
+      if(platform==="tiktok")body.region=rg;
+      try{
+        const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+        let payload={};try{payload=await res.json();}catch{payload={};}
+        const reqId=payload?.meta?.request_id||"";
+        lastReq=reqId||lastReq||"";
+        if(res.ok&&payload?.success){
+          const data=payload?.data||{};
+          const sc=metricScore(data);
+          if(sc>bestScore){bestScore=sc;bestData=data;bestReq=reqId||bestReq||lastReq;}
+          const hasCore=n(data?.stats?.views)!==null||n(data?.stats?.likes)!==null||n(data?.stats?.comments)!==null||n(data?.stats?.shares)!==null;
+          if(platform!=="tiktok"||hasCore)return{ok:true,data,requestId:reqId||lastReq,error:""};
+        }else{
+          lastMsg=payload?.error?.message||payload?.detail||`${PLAT[platform]?.label||platform} 抓取失败`;
+        }
+      }catch(e){lastMsg=e?.message||"请求失败";}
+      if(i<1)await waitMs(retryBackoffMs());
+    }
+  }
+  if(bestData)return{ok:true,data:bestData,requestId:bestReq||lastReq,error:""};
+  return{ok:false,data:null,requestId:lastReq,error:lastMsg};
+}
+function parseLooseNumber(v){
+  if(v===null||v===undefined)return null;
+  if(typeof v==="number")return Number.isFinite(v)?v:null;
+  const s=String(v).replace(/,/g,"").replace(/[^\d.\-]/g,"").trim();
+  if(!s)return null;
+  const num=Number(s);
+  return Number.isFinite(num)?num:null;
+}
+function toYearMonthKey(v){
+  if(v===null||v===undefined)return"";
+  if(typeof v==="number"&&Number.isFinite(v)){
+    if(v>=190001&&v<=299912){const s=String(Math.trunc(v));return `${s.slice(0,4)}-${s.slice(4,6)}`;}
+    const d=new Date((v-25569)*86400*1000);
+    if(!Number.isNaN(d.getTime()))return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+  }
+  const raw=String(v).trim();
+  if(!raw)return"";
+  const ym=raw.match(/(20\d{2})\D{0,3}(0?[1-9]|1[0-2])/);
+  if(ym)return `${ym[1]}-${String(Number(ym[2])).padStart(2,"0")}`;
+  const d=new Date(raw);
+  if(Number.isNaN(d.getTime()))return"";
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+}
+function parseMonthInfo(v){
+  if(v===null||v===undefined)return{year:null,month:null};
+  if(typeof v==="number"&&Number.isFinite(v)){
+    if(v>=190001&&v<=299912){const s=String(Math.trunc(v));return{year:Number(s.slice(0,4)),month:Number(s.slice(4,6))};}
+    const d=new Date((v-25569)*86400*1000);
+    if(!Number.isNaN(d.getTime()))return{year:d.getFullYear(),month:d.getMonth()+1};
+  }
+  const raw=String(v).trim();
+  if(!raw)return{year:null,month:null};
+  const ym=raw.match(/(20\d{2})\D{0,3}(0?[1-9]|1[0-2])/);
+  if(ym)return{year:Number(ym[1]),month:Number(ym[2])};
+  const mOnly=raw.match(/(^|[^0-9])(0?[1-9]|1[0-2])\s*月/);
+  if(mOnly)return{year:null,month:Number(mOnly[2])};
+  const d=new Date(raw);
+  if(!Number.isNaN(d.getTime()))return{year:d.getFullYear(),month:d.getMonth()+1};
+  return{year:null,month:null};
+}
+function isSameMonthByRule(publishedValue,dataMonthValue){
+  const p=parseMonthInfo(publishedValue);
+  const d=parseMonthInfo(dataMonthValue);
+  if(!p.month||!d.month)return false;
+  return p.year===d.year&&p.month===d.month;
+}
+function formatDateCell(v){
+  if(!v)return"";
+  const d=new Date(v);
+  if(Number.isNaN(d.getTime()))return String(v);
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,"0");
+  const day=String(d.getDate()).padStart(2,"0");
+  const hh=String(d.getHours()).padStart(2,"0");
+  const mm=String(d.getMinutes()).padStart(2,"0");
+  const ss=String(d.getSeconds()).padStart(2,"0");
+  return `${y}/${m}/${day} ${hh}:${mm}:${ss}`;
+}
+function normalizeHeaderName(v){return String(v??"").replace(/\s+/g,"").replace(/[：:]/g,"").trim().toLowerCase();}
+function findHeaderRowAndCols(aoa){
+  const aliases={
+    link:["产出链接"],
+    cost:["合作费用"],
+    dataMonth:["数据月份"],
+    postId:["帖子id"],
+    followers:["粉丝量","粉丝数"],
+    publishedAt:["发布时间"],
+    platform:["平台"],
+    views:["播放"],
+    likes:["点赞"],
+    comments:["评论"],
+    shares:["分享"],
+    cpm:["cpm"],
+    converted:["是否当月转化"],
+  };
+  const aliasMap={};
+  Object.keys(aliases).forEach(k=>{aliases[k].forEach(n=>aliasMap[normalizeHeaderName(n)]=k);});
+  for(let r=0;r<Math.min(20,aoa.length);r++){
+    const row=Array.isArray(aoa[r])?aoa[r]:[];
+    const cols={};
+    row.forEach((val,c)=>{const key=aliasMap[normalizeHeaderName(val)];if(key&&!Object.prototype.hasOwnProperty.call(cols,key))cols[key]=c;});
+    const required=["link","cost","dataMonth","postId","followers","publishedAt","platform","views","likes","comments","shares","cpm","converted"];
+    if(required.every(k=>cols[k]!==undefined)){
+      return{headerRow:r,cols};
+    }
+  }
+  return null;
+}
+function getCellFromAoa(aoa,r,c){return Array.isArray(aoa[r])?aoa[r][c]:"";}
+function getSheetCell(sheet,r,c){
+  const addr=window.XLSX.utils.encode_cell({r,c});
+  return sheet?.[addr]||null;
+}
+function cloneCell(cell){
+  if(!cell)return null;
+  try{return JSON.parse(JSON.stringify(cell));}catch{return {...cell};}
+}
+function restoreSheetCell(sheet,r,c,cell){
+  const addr=window.XLSX.utils.encode_cell({r,c});
+  if(!cell){delete sheet[addr];return;}
+  sheet[addr]=cell;
+}
+function looksLikeUrl(v){
+  const s=String(v??"").trim();
+  if(!s)return false;
+  return /^https?:\/\//i.test(s)||/(tiktok\.com|youtube\.com|youtu\.be|facebook\.com|fb\.watch|instagram\.com)/i.test(s);
+}
+function getLinkFromCell(sheet,aoa,r,c){
+  const raw=getCellFromAoa(aoa,r,c);
+  if(looksLikeUrl(raw))return cleanInputUrl(raw);
+  const cell=getSheetCell(sheet,r,c);
+  if(!cell)return cleanInputUrl(raw);
+  const linkTarget=cell?.l?.Target||cell?.l?.target||"";
+  if(looksLikeUrl(linkTarget))return cleanInputUrl(linkTarget);
+  const formula=String(cell?.f||"");
+  const m=formula.match(/HYPERLINK\(\s*\"([^\"]+)\"/i);
+  if(m&&looksLikeUrl(m[1]))return cleanInputUrl(m[1]);
+  const val=cell?.v;
+  if(looksLikeUrl(val))return cleanInputUrl(val);
+  return cleanInputUrl(raw);
+}
+function getAnyCellValue(sheet,aoa,r,c){
+  const raw=getCellFromAoa(aoa,r,c);
+  if(raw!==""&&raw!==null&&raw!==undefined)return raw;
+  const cell=getSheetCell(sheet,r,c);
+  if(!cell)return raw;
+  if(cell.v!==undefined&&cell.v!==null&&cell.v!=="")return cell.v;
+  if(cell.w!==undefined&&cell.w!==null&&cell.w!=="")return cell.w;
+  return raw;
+}
+function setSheetCell(sheet,r,c,value){
+  const addr=window.XLSX.utils.encode_cell({r,c});
+  const prev=sheet[addr]||{};
+  if(value===null||value===undefined||value===""){
+    sheet[addr]={...prev,t:"s",v:""};
+    delete sheet[addr].w;
+    return;
+  }
+  if(typeof value==="number"&&Number.isFinite(value)){
+    sheet[addr]={...prev,t:"n",v:value};
+    delete sheet[addr].w;
+    return;
+  }
+  sheet[addr]={...prev,t:"s",v:String(value)};
+  delete sheet[addr].w;
+}
+function mapExtractedForSunnie(platform,data){
+  const d=data||{};
+  const views=n(d?.stats?.views);
+  const likes=n(d?.stats?.likes);
+  const comments=n(d?.stats?.comments);
+  const shares=n(d?.stats?.shares);
+  const postId=pickDemoId(platform,d)||"-";
+  const followers=n(pickDemoFollowers(platform,d));
+  const published=pickDemoPublished(platform,d)||"";
+  return{
+    postId,
+    followers,
+    published,
+    platformLabel:PLAT[platform]?.label||platform||"-",
+    views,
+    likes,
+    comments,
+    shares
+  };
+}
+async function importSunnieFile(file){
+  if(!file){window.alert("请先选择文件。");return;}
+  if(!window.XLSX){window.alert("缺少 XLSX 组件，无法处理文件。");return;}
+  const buf=await file.arrayBuffer();
+  const wb=window.XLSX.read(buf,{type:"array",cellDates:true});
+  const sheetName=wb.SheetNames?.[0];
+  if(!sheetName){window.alert("文件中没有可读取的工作表。");return;}
+  const sheet=wb.Sheets[sheetName];
+  const aoa=window.XLSX.utils.sheet_to_json(sheet,{header:1,raw:true,defval:""});
+  const found=findHeaderRowAndCols(aoa);
+  if(!found){window.alert("未识别到表头，请确认包含“产出链接”和“数据月份”。");return;}
+  const {headerRow,cols}=found;
+  const targetKeys=["postId","followers","publishedAt","platform","views","likes","comments","shares","cpm","converted"];
+  const missingTargets=targetKeys.filter(k=>cols[k]===undefined);
+  if(missingTargets.length){
+    const labelMap={postId:"帖子ID",followers:"粉丝量",publishedAt:"发布时间",platform:"平台",views:"播放",likes:"点赞",comments:"评论",shares:"分享",cpm:"CPM",converted:"是否当月转化"};
+    window.alert(`缺少目标列：${missingTargets.map(k=>labelMap[k]||k).join("、")}，请检查表头。`);
+    return;
+  }
+  const protectedCols=[cols.link,cols.dataMonth];
+  const conflictKeys=targetKeys.filter(k=>protectedCols.includes(cols[k]));
+  if(conflictKeys.length){
+    window.alert(`表头映射冲突：${conflictKeys.join("、")} 与“产出链接/数据月份”列重叠，已停止导入避免覆盖原数据。`);
+    return;
+  }
+  const tasks=[];
+  for(let r=headerRow+1;r<aoa.length;r++){
+    const url=getLinkFromCell(sheet,aoa,r,cols.link);
+    if(!url)continue;
+    const platform=detect(url);
+    tasks.push({
+      r,url,platform,
+      keepLinkCell:cloneCell(getSheetCell(sheet,r,cols.link)),
+      keepDataMonthCell:cloneCell(getSheetCell(sheet,r,cols.dataMonth)),
+    });
+  }
+  if(!tasks.length){window.alert("未找到可处理的“产出链接”。如果该列是超链接公式，请确认单元格内包含真实 URL。");return;}
+  const brand=getBrand(state.activeBrand);
+  let done=0,ok=0,fail=0,skip=0;
+  brand.skus.forEach(x=>{if(x.loading)x.loading=false;});
+  const setStatus=(msg,type="")=>{
+    const firstSku=brand.skus[0];
+    if(firstSku){firstSku.status=msg;firstSku.statusType=type;firstSku.lastRunAt=new Date().toISOString();}
+    render();
+  };
+  setStatus(`Sunnie 导入处理中 0/${tasks.length}...`);
+  const batchSize=2;
+  for(let i=0;i<tasks.length;i+=batchSize){
+    const batch=tasks.slice(i,i+batchSize);
+    await Promise.all(batch.map(async item=>{
+      setSheetCell(sheet,item.r,cols.postId,"");
+      setSheetCell(sheet,item.r,cols.followers,"");
+      setSheetCell(sheet,item.r,cols.publishedAt,"");
+      setSheetCell(sheet,item.r,cols.platform,"");
+      setSheetCell(sheet,item.r,cols.views,"");
+      setSheetCell(sheet,item.r,cols.likes,"");
+      setSheetCell(sheet,item.r,cols.comments,"");
+      setSheetCell(sheet,item.r,cols.shares,"");
+      setSheetCell(sheet,item.r,cols.cpm,"");
+      setSheetCell(sheet,item.r,cols.converted,"否");
+      if(!item.platform){
+        skip++;done++;
+        setSheetCell(sheet,item.r,cols.platform,"-");
+        setSheetCell(sheet,item.r,cols.converted,"否");
+        restoreSheetCell(sheet,item.r,cols.link,item.keepLinkCell);
+        restoreSheetCell(sheet,item.r,cols.dataMonth,item.keepDataMonthCell);
+        return;
+      }
+      const out=await requestExtractLoose(item.platform,item.url,{region:"TH"});
+      if(!out.ok){
+        setSheetCell(sheet,item.r,cols.platform,PLAT[item.platform]?.label||item.platform||"-");
+        setSheetCell(sheet,item.r,cols.converted,"否");
+        restoreSheetCell(sheet,item.r,cols.link,item.keepLinkCell);
+        restoreSheetCell(sheet,item.r,cols.dataMonth,item.keepDataMonthCell);
+        fail++;done++;return;
+      }
+      const m=mapExtractedForSunnie(item.platform,out.data);
+      const publishedText=m.published?formatDateCell(m.published):"";
+      setSheetCell(sheet,item.r,cols.postId,m.postId||"-");
+      setSheetCell(sheet,item.r,cols.followers,m.followers===null? "":m.followers);
+      setSheetCell(sheet,item.r,cols.publishedAt,publishedText);
+      setSheetCell(sheet,item.r,cols.platform,m.platformLabel||"-");
+      setSheetCell(sheet,item.r,cols.views,m.views===null? "":m.views);
+      setSheetCell(sheet,item.r,cols.likes,m.likes===null? "":m.likes);
+      setSheetCell(sheet,item.r,cols.comments,m.comments===null? "":m.comments);
+      setSheetCell(sheet,item.r,cols.shares,m.shares===null? "":m.shares);
+      const cost=parseLooseNumber(getAnyCellValue(sheet,aoa,item.r,cols.cost));
+      const cpm=(cost!==null&&m.views!==null&&m.views>0)?Number(((cost/m.views)*1000).toFixed(6)):"";
+      setSheetCell(sheet,item.r,cols.cpm,cpm);
+      const converted=isSameMonthByRule(publishedText,getAnyCellValue(sheet,aoa,item.r,cols.dataMonth))?"是":"否";
+      setSheetCell(sheet,item.r,cols.converted,converted);
+      restoreSheetCell(sheet,item.r,cols.link,item.keepLinkCell);
+      restoreSheetCell(sheet,item.r,cols.dataMonth,item.keepDataMonthCell);
+      ok++;done++;
+    }));
+    setStatus(`Sunnie 导入处理中 ${done}/${tasks.length}（成功 ${ok}，失败 ${fail}，跳过 ${skip}）`,fail>0?"err":"");
+  }
+  const ts=new Date().toISOString().replace(/[-:T]/g,"").slice(0,14);
+  const outName=(file.name||"sunnie").replace(/\.(xlsx|xls|csv)$/i,"")+`_filled_${ts}.xlsx`;
+  window.XLSX.writeFile(wb,outName);
+  setStatus(`Sunnie 导入完成：成功 ${ok}，失败 ${fail}，跳过 ${skip}。`,fail>0?"err":"ok");
+}
+function renderBrand(){const brand=getBrand(state.activeBrand);const skuCards=brand.skus.map(sku=>`<article class="sku" data-id="${esc(sku.id)}"><div class="sku-head"><div class="sku-left"><span class="badge">SKU</span><input class="sku-name" data-action="rename" type="text" value="${esc(sku.name||"")}"/></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" data-action="run" ${sku.loading?"disabled":""}>${sku.loading?"抓取中...":"自动识别并抓取"}</button><button class="btn s" data-action="refresh-run" ${sku.loading?"disabled":""}>刷新最新</button><button class="btn s" data-action="refresh-failed" ${sku.loading?"disabled":""}>仅刷新失败</button><button class="btn s" data-action="clear">清空数据</button><button class="btn d" data-action="delete">删除 SKU</button></div></div><div class="grid"><label>链接输入（每行一条）<textarea data-action="input" placeholder="https://www.tiktok.com/@...&#10;https://www.youtube.com/shorts/...&#10;https://www.facebook.com/reel/...&#10;https://www.instagram.com/reel/...">${esc(sku.inputText||"")}</textarea></label><div class="ctrl"><label>TikTok 区域<select data-action="region">${["TH","US","SG","ID","MY","VN"].map(r=>`<option value="${r}" ${sku.region===r?"selected":""}>${r}</option>`).join("")}</select></label><div class="ctrl-line"><span>强制刷新缓存</span><input data-action="refresh" type="checkbox" ${sku.forceRefresh?"checked":""}/></div></div><div class="status ${sku.statusType||""}">${esc(sku.status||"")}${sku.lastRunAt?`<br/>最近执行：${esc(ft(sku.lastRunAt))}`:""}</div></div>${platHtml(sku)}</article>`).join("");
+const sunnieActions=state.activeBrand==="mibro"?`<button class="btn s" data-brand-action="sunnie-import">对接sunnie</button><input id="sunnieFileInput" type="file" accept=".xlsx,.xls,.csv" style="display:none"/>`:"";
+brandView.innerHTML=`<section class="card"><div class="head"><div><h2>品牌：${esc(brand.name)}</h2><p class="sub">按 SKU 添加模块后可批量抓取并按平台归档。支持导出 Excel（CSV）。</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">${sunnieActions}<button id="addSku" class="btn p">添加 SKU</button><button class="btn s" data-brand-action="export">导出 Excel</button></div></div></section><section class="card"><h3>SKU 列表</h3><p class="sub">每个 SKU 可混合输入 TikTok / YouTube / Facebook / Instagram 链接，系统会自动识别平台并抓取。</p><div class="skus" style="margin-top:10px">${skuCards||'<div class="empty">当前没有 SKU。点击“添加 SKU”开始批量抓取。</div>'}</div></section>`;}
+function render(){renderSidebar();renderHome();renderBrand();homeView.classList.toggle("hide",state.activeMenu!=="home");brandView.classList.toggle("hide",state.activeMenu!=="brands");saveState();}
+function waitMs(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+function retryBackoffMs(){return Math.floor(300+Math.random()*501);}
+function isNotImplementedMessage(msg){return /NotImplementedError/i.test(String(msg||""));}
+function appendAttemptDetails(msg,payload){
+  const base=String(msg||"").trim()||"抓取失败";
+  const attempts=Array.isArray(payload?.error?.details?.attempts)?payload.error.details.attempts:[];
+  if(!attempts.length)return base;
+  const items=attempts.map(a=>{const m=String(a?.method||"").trim();const e=String(a?.error||a?.code||"").trim();if(!m||!e)return"";return `${m}: ${e}`;}).filter(Boolean);
+  if(!items.length)return base;
+  const brief=items.slice(0,2).join("；");
+  if(!brief||base.includes(brief))return base;
+  return `${base}（${brief}）`;
+}
+function checkCompleteness(platform,data){const d=data||{};const missing=[];if(platform==="tiktok"){if(!firstNotBlank(d?.video_id))missing.push("帖子ID");if(!firstNotBlank(d?.description))missing.push("标题/描述");if(!firstNotBlank(d?.author?.unique_id,d?.author?.nickname))missing.push("作者");if(n(d?.author?.followers)===null)missing.push("粉丝数");if(n(d?.author?.videos)===null)missing.push("发帖数");if(!hasValue(d?.create_time_iso_utc))missing.push("发布时间");if(n(d?.stats?.views)===null)missing.push("播放");if(n(d?.stats?.likes)===null)missing.push("点赞");if(n(d?.stats?.comments)===null)missing.push("评论");if(n(d?.stats?.shares)===null)missing.push("分享");if(n(d?.stats?.favorites)===null)missing.push("收藏");if(!firstNotBlank(d?.video?.cover,d?.video?.dynamic_cover))missing.push("封面");}return{complete:missing.length===0,missing};}
+async function requestExtractWithRetry(platform,url,{region="TH",forceRefresh=false}={}){const endpoint=String(PLAT[platform].ep||"").replace("/extract-batch","/extract");const body={url,force_refresh:!!forceRefresh};if(platform==="tiktok")body.region=region;let attempts=0;let maxAttempts=2;let lastRequestId="";let lastMessage=`${PLAT[platform].label} 抓取失败`;let lastPayload={};while(attempts<maxAttempts){attempts++;try{const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});let payload={};try{payload=await res.json();}catch{payload={};}lastPayload=payload||{};lastRequestId=payload?.meta?.request_id||lastRequestId||"";if(res.ok&&payload?.success){const data=payload?.data||{};const chk=checkCompleteness(platform,data);if(chk.complete){return{ok:true,data,requestId:lastRequestId,retries:attempts-1};}const fm=data?.fetch_method?`，方式=${data.fetch_method}`:"";lastMessage=`数据不完整${fm}，缺少：${chk.missing.join("、")}`;if(platform==="tiktok"){maxAttempts=3;body.force_refresh=true;}}else{lastMessage=appendAttemptDetails(payload?.error?.message||payload?.detail||`${PLAT[platform].label} 抓取失败`,payload);}}catch(e){lastMessage=e?.message||`${PLAT[platform].label} 请求失败`;}if(isNotImplementedMessage(lastMessage))maxAttempts=3;if(attempts>=maxAttempts)break;await waitMs(retryBackoffMs());}return{ok:false,error:lastMessage,requestId:lastRequestId,retries:attempts-1,payload:lastPayload};}
+async function postSingle(platform,url,sku,forceRefreshOverride){const force=typeof forceRefreshOverride==="boolean"?forceRefreshOverride:!!sku.forceRefresh;const out=await requestExtractWithRetry(platform,url,{region:sku.region,forceRefresh:force});if(out.ok){return{ok:true,req:out.requestId||"",msg:"",row:normalize(platform,{url,success:true,data:out.data},out.requestId||"")};}const retryMsg=out.retries>0?`（已重试${out.retries}次）`:"";const msg=`${out.error||`${PLAT[platform].label} 抓取失败`}${retryMsg}`;return{ok:false,req:out.requestId||"",msg,row:normalize(platform,{url,success:false,error:{message:msg}},out.requestId||"")};}
+function collectFailedTasks(sku){const out=[];const seen=new Set();Object.keys(PLAT).forEach(platform=>{(sku.groups[platform]||[]).forEach(r=>{if(r?.pending||r?.success)return;const url=cleanInputUrl(r?.url||"");if(!url)return;const p=PLAT[r?.platform]?r.platform:platform;const key=`${p}::${url.toLowerCase()}`;if(seen.has(key))return;seen.add(key);out.push({platform:p,url});});});return out;}
+async function runSku(brandKey,skuId,refreshLatest=false,failedOnly=false){const brand=getBrand(brandKey);const sku=brand.skus.find(x=>x.id===skuId);if(!sku||sku.loading)return;const urls=parseUrls(sku.inputText);if(!failedOnly&&!urls.length){sku.status="请至少输入一条链接。";sku.statusType="err";render();return;}
+const actionText=failedOnly?"刷新失败项":(refreshLatest?"刷新":"抓取");
+sku.loading=true;sku.status=failedOnly?"正在刷新失败数据...":(refreshLatest?"正在刷新最新数据...":"开始识别并抓取...");sku.statusType="";const tasks=[];const unknown=[];
+if(failedOnly){tasks.push(...collectFailedTasks(sku));if(!tasks.length){sku.loading=false;sku.status="当前没有失败记录可刷新。";sku.statusType="err";render();return;}}
+else{urls.forEach(u=>{const p=detect(u);if(p)tasks.push({platform:p,url:u});else unknown.push(u);});}
+tasks.forEach(t=>upsertRow(sku,t.platform,pendingRow(t.platform,t.url)));
+let done=0,ok=0,fail=0;const errs=[];const total=tasks.length+unknown.length;render();
+const batchSize=2;
+const forceRefreshNow=failedOnly||refreshLatest;
+if(tasks.length){
+  for(let i=0;i<tasks.length;i+=batchSize){
+    const batch=tasks.slice(i,i+batchSize);
+    await Promise.all(batch.map(async cur=>{
+      const out=await postSingle(cur.platform,cur.url,sku,forceRefreshNow);
+      upsertRow(sku,cur.platform,out.row);
+      if(out.ok)ok++;else{fail++;if(out.msg)errs.push(`${PLAT[cur.platform].label}: ${out.msg}`);}
+      done++;
+      sku.status=`${actionText}进行中 ${done}/${total}（成功 ${ok}，失败 ${fail}，每批${batchSize}条）`;
+      sku.statusType=fail>0?"err":"";
+      render();
+    }));
+  }
+}
+if(!failedOnly&&unknown.length){done+=unknown.length;fail+=unknown.length;errs.push(`未识别平台 ${unknown.length} 条`);}
+sku.loading=false;sku.lastRunAt=new Date().toISOString();sku.status=`${actionText}完成：成功 ${ok}，失败 ${fail}。${errs.join("；")}`;sku.statusType=fail>0?"err":"ok";render();
+}
+function addSku(){const v=window.prompt("输入 SKU 名称");if(v===null)return;const name=v.trim();getBrand(state.activeBrand).skus.unshift(sanitizeSku({name:name||`SKU-${Date.now().toString().slice(-6)}`}));state.activeMenu="brands";render();}
+menuNav.addEventListener("click",e=>{const b=e.target.closest("[data-menu]");if(!b)return;state.activeMenu=b.dataset.menu==="brands"?"brands":"home";render();});
+homeView.addEventListener("click",e=>{const btn=e.target.closest("[data-home-action]");if(!btn)return;if(btn.dataset.homeAction==="run-demo"){runHomeDemo();}});
+homeView.addEventListener("input",e=>{const el=e.target;if(el?.dataset?.homeAction==="demo-url"){demoState.url=el.value||"";}});
+homeView.addEventListener("change",e=>{const el=e.target;if(el?.dataset?.homeAction==="demo-region"){const r=String(el.value||"TH").toUpperCase();demoState.region=["TH","US","SG","ID","MY","VN"].includes(r)?r:"TH";}});
+homeView.addEventListener("keydown",e=>{const el=e.target;if(el?.dataset?.homeAction==="demo-url"&&e.key==="Enter"){e.preventDefault();runHomeDemo();}});
+brandView.addEventListener("click",e=>{const btn=e.target.closest("[data-brand-action]");if(!btn)return;if(btn.dataset.brandAction==="run-demo"){runBrandDemo();return;}if(btn.dataset.brandAction==="sunnie-import"){const input=brandView.querySelector("#sunnieFileInput");if(input)input.click();return;}if(btn.dataset.brandAction==="export"){exportBrandCsv(state.activeBrand);}});
+brandView.addEventListener("change",e=>{const fileInput=e.target.closest("#sunnieFileInput");if(!fileInput)return;const f=fileInput.files&&fileInput.files[0]?fileInput.files[0]:null;importSunnieFile(f).finally(()=>{fileInput.value="";});});
+brandView.addEventListener("input",e=>{const el=e.target;if(el?.dataset?.brandAction!=="demo-url")return;const ds=brandDemoStates[state.activeBrand];if(!ds)return;ds.url=el.value||"";});
+brandView.addEventListener("change",e=>{const el=e.target;if(el?.dataset?.brandAction!=="demo-region")return;const ds=brandDemoStates[state.activeBrand];if(!ds)return;const r=String(el.value||"TH").toUpperCase();ds.region=["TH","US","SG","ID","MY","VN"].includes(r)?r:"TH";});
+brandView.addEventListener("keydown",e=>{const el=e.target;if(el?.dataset?.brandAction==="demo-url"&&e.key==="Enter"){e.preventDefault();runBrandDemo();}});
+brandTabs.addEventListener("click",e=>{const b=e.target.closest("[data-brand]");if(!b)return;if(!BRANDS.includes(b.dataset.brand))return;state.activeBrand=b.dataset.brand;state.activeMenu="brands";render();});
+brandView.addEventListener("click",e=>{if(e.target.closest("#addSku")){addSku();return;}const btn=e.target.closest("[data-action]");if(!btn)return;const action=btn.dataset.action;const card=btn.closest("[data-id]");const id=card?.dataset?.id;if(!id)return;const brand=getBrand(state.activeBrand);const sku=brand.skus.find(x=>x.id===id);if(!sku)return;
+if(action==="run"){runSku(state.activeBrand,id,false);return;}
+if(action==="refresh-run"){runSku(state.activeBrand,id,true);return;}
+if(action==="refresh-failed"){runSku(state.activeBrand,id,false,true);return;}
+if(action==="delete-row"){const platform=String(btn.dataset.platform||"");const encodedKey=String(btn.dataset.rowKey||"");if(!PLAT[platform])return;let targetKey="";try{targetKey=decodeURIComponent(encodedKey||"");}catch{targetKey="";}if(!targetKey)return;const before=(sku.groups[platform]||[]).length;sku.groups[platform]=(sku.groups[platform]||[]).filter(r=>rowKey(r)!==targetKey);const after=(sku.groups[platform]||[]).length;sku.status=before===after?"未找到可删除的数据。":"已删除 1 条数据。";sku.statusType=before===after?"err":"ok";render();return;}
+if(action==="delete"){if(!window.confirm(`确认删除 SKU: ${sku.name} ?`))return;brand.skus=brand.skus.filter(x=>x.id!==id);render();return;}
+if(action==="clear"){if(!window.confirm(`确认清空 ${sku.name} 的数据?`))return;sku.groups={tiktok:[],youtube:[],facebook:[],instagram:[]};sku.status="已清空该 SKU 数据。";sku.statusType="ok";render();return;}
+});
+brandView.addEventListener("change",e=>{const el=e.target;const card=el.closest("[data-id]");const id=card?.dataset?.id;if(!id)return;const sku=getBrand(state.activeBrand).skus.find(x=>x.id===id);if(!sku)return;const a=el.dataset.action;
+if(a==="rename")sku.name=(el.value||"").trim()||sku.name;
+if(a==="region"){const r=String(el.value||"TH").toUpperCase();sku.region=["TH","US","SG","ID","MY","VN"].includes(r)?r:"TH";}
+if(a==="refresh")sku.forceRefresh=!!el.checked;
+render();
+});
+brandView.addEventListener("input",e=>{const el=e.target;const card=el.closest("[data-id]");const id=card?.dataset?.id;if(!id)return;const sku=getBrand(state.activeBrand).skus.find(x=>x.id===id);if(!sku)return;const a=el.dataset.action;if(a==="input")sku.inputText=el.value||"";if(a==="rename")sku.name=el.value||"";saveState();});
+render();
+</script>
+</body>
+</html>
